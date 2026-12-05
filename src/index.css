@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-navy: #1c1a3c;
+    --brand-navy-dark: #0b0b15;
+    --brand-table: #201c3c;
+    --brand-crimson: rgba(206, 28, 60, 0.95);
+    --brand-blue: #226aa1;
+    --surface-muted: #f0f0f0;
+    --surface-alt: #e4e4e4;
+    --text-nav: #9a999c;
+    --text-nav-hover: #e4e3e5;
+    --text-footer: #676767;
+    --text-footer-heading: #cccccc;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', 'Cairo', sans-serif;
+  }
+}
+
+.font-oswald {
+  font-family: 'Oswald', 'Cairo', sans-serif;
+}
+
+.font-montserrat {
+  font-family: 'Montserrat', 'Cairo', sans-serif;
+}
+
+/* Signature stemegypt.net section-head with extending horizontal hairlines */
+.section-head {
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 2rem;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.section-head h2 {
+  display: inline-block;
+  position: relative;
+  font-size: inherit;
+  font-weight: 600;
+  padding: 0 0.75rem;
+}
+
+@media (min-width: 992px) {
+  .section-head h2::before,
+  .section-head h2::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    height: 1px;
+    width: 100vw;
+    background-color: #555555;
+  }
+
+  .section-head h2::before {
+    right: 100%;
+    margin-right: 0.5rem;
+  }
+
+  .section-head h2::after {
+    left: 100%;
+    margin-left: 0.5rem;
+  }
+}
+
+.section-head span {
+  font-weight: 300;
+}
+
+@media (max-width: 566px) {
+  .section-head {
+    letter-spacing: 1.5px;
+    font-size: 1.5rem;
+  }
+}
+
+/* Signature stemegypt.net vertical timeline */
+ul.stem-timeline {
+  position: relative;
+  list-style-type: none;
+  padding-left: 44px;
+}
+
+[dir="rtl"] ul.stem-timeline {
+  padding-left: 0;
+  padding-right: 44px;
+}
+
+ul.stem-timeline::before {
+  position: absolute;
+  display: block;
+  left: 0;
+  top: 0;
+  width: 5px;
+  height: 100%;
+  border-radius: 4px;
+  background-color: #1c1a3c;
+  content: '';
+}
+
+[dir="rtl"] ul.stem-timeline::before {
+  left: auto;
+  right: 0;
+}
+
+ul.stem-timeline .timeline-event {
+  width: 82%;
+  position: relative;
+  padding: 30px 40px;
+  background: #f0f0f0;
+  color: #212529;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14),
+    0 2px 1px -1px rgba(0, 0, 0, 0.12);
+  margin-bottom: 30px;
+}
+
+@media (max-width: 1199.98px) {
+  ul.stem-timeline .timeline-event {
+    width: 100%;
+  }
+}
+
+ul.stem-timeline .timeline-event::before {
+  display: block;
+  position: absolute;
+  top: 37px;
+  left: -49px;
+  width: 15px;
+  height: 15px;
+  border: 3px solid #1c1a3c;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 0 4px -1px rgba(0, 0, 0, 0.6);
+  content: '';
+}
+
+[dir="rtl"] ul.stem-timeline .timeline-event::before {
+  left: auto;
+  right: -49px;
+}
+
+ul.stem-timeline .timeline-event.reversed {
+  background-color: #1c1a3c;
+  color: #ffffff;
+}
+
+ul.stem-timeline .left-arrow::before {
+  position: absolute;
+  top: 30px;
+  left: -15px;
+  display: inline-block;
+  border-top: 15px solid transparent;
+  border-right: 15px solid #dddddd;
+  border-bottom: 15px solid transparent;
+  content: '';
+}
+
+ul.stem-timeline .left-arrow::after {
+  position: absolute;
+  top: 30px;
+  left: -14px;
+  display: inline-block;
+  border-top: 15px solid transparent;
+  border-right: 15px solid #f0f0f0;
+  border-bottom: 15px solid transparent;
+  content: '';
+}
+
+ul.stem-timeline .timeline-event.reversed .left-arrow::after {
+  border-right: 15px solid #1c1a3c;
+}
+
+[dir="rtl"] ul.stem-timeline .left-arrow::before {
+  left: auto;
+  right: -15px;
+  border-right: 0;
+  border-left: 15px solid #dddddd;
+}
+
+[dir="rtl"] ul.stem-timeline .left-arrow::after {
+  left: auto;
+  right: -14px;
+  border-right: 0;
+  border-left: 15px solid #f0f0f0;
+}
+
+[dir="rtl"] ul.stem-timeline .timeline-event.reversed .left-arrow::after {
+  border-left: 15px solid #1c1a3c;
+}
+
+/* stemegypt.net table style */
+.content-table {
+  border-collapse: collapse;
+  margin: 25px 0;
+  font-size: 0.92em;
+  width: 100%;
+  border-radius: 5px 5px 0 0;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+.content-table thead tr {
+  background-color: #201c3c;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.content-table th,
+.content-table td {
+  padding: 10px 20px;
+  text-align: center;
+}
+
+.content-table tbody tr {
+  border-bottom: 1px solid #dddddd;
+}
+
+.content-table tbody tr:nth-of-type(even) {
+  background-color: #f3f3f3;
+}
+
+.content-table tbody tr:last-of-type {
+  border-bottom: 2px solid #201c3c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

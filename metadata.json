@@ -1,0 +1,8 @@
+{
+  "name": "Martyr Ahmed Hassan Ghoneim Secondary School for Girls",
+  "description": "Official portal for Martyr Lt. Col. Ahmed Hassan Rashad Ghoneim Secondary School for Girls (المنصورة الثانوية الجديدة بنات), West Mansoura Educational Administration, Dakahlia Governorate.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

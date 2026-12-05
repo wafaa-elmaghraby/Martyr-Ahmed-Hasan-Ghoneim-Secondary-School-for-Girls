@@ -44,6 +44,96 @@ export const SCHOOL_INFO = {
     'https://www.google.com/maps/search/?api=1&query=28+Al+Hendawi+St+Gehan+Extension+Mansoura+Dakahlia+Egypt',
 };
 
+export interface AdminTeamMember {
+  id: string;
+  name: BilingualText;
+  role: BilingualText;
+  department: BilingualText;
+  initials: string;
+  photo?: string;
+  email?: string;
+}
+
+export const PRINCIPAL_COUNSELING_PROFILE = {
+  name: {
+    en: 'Mrs. Hasna Husen',
+    ar: 'الأستاذة حسناء حسين',
+  },
+  alternateSpelling: 'Hasnaa Hussein',
+  title: {
+    en: 'School Principal & Head of Student Counseling',
+    ar: 'مديرة المدرسة ومسؤولة الإرشاد الأكاديمي والطلابي',
+  },
+  roleSummary: {
+    en: 'Serving as School Principal and Head of Student Counseling at Martyr Lt. Col. Ahmed Hassan Ghoneim Secondary School for Girls under the West Mansoura Educational Administration. Oversees Grades 10–12 General Secondary academic advising, university placement counseling, student records verification, and institutional administration.',
+    ar: 'مديرة المدرسة ومسؤولة الإرشاد الأكاديمي والطلابي بمدرسة الشهيد المقدم أحمد حسن غنيم الثانوية بنات التابعة لإدارة غرب المنصورة التعليمية. تشرف على التوجيه الأكاديمي لطالبات الصفوف الأول والثاني والثالث الثانوي، وإرشاد المسارات الجامعية، والاعتماد المؤسسي الرسمي.',
+  },
+  email: 'hasnahusen@mansourasecgirls.school',
+  photo: './assets/aistudio/hasna_husen_portrait.jpg',
+  officeHours: {
+    en: 'Sunday – Thursday · 8:00 AM – 2:00 PM (EET)',
+    ar: 'الأحد – الخميس · ٨:٠٠ صباحاً – ٢:٠٠ ظهراً',
+  },
+};
+
+// Administration & Counseling Team directory — add photo/email or additional staff entries here
+export const ADMIN_LEADERSHIP_TEAM: AdminTeamMember[] = [
+  {
+    id: 'vp-hweidy',
+    name: { en: 'Mrs. Hweidy Halim', ar: 'الأستاذة هويدي حليم' },
+    role: { en: 'Vice Principal', ar: 'وكيلة المدرسة' },
+    department: { en: 'School Administration & Academic Affairs', ar: 'الإدارة المدرسية والشئون التعليمية' },
+    initials: 'HH',
+    photo: '',
+    email: '',
+  },
+  {
+    id: 'vp-iman',
+    name: { en: 'Mrs. Iman Mostafa', ar: 'الأستاذة إيمان مصطفى' },
+    role: { en: 'Vice Principal · Student Affairs', ar: 'وكيلة المدرسة · شئون الطالبات' },
+    department: { en: 'Student Affairs & Enrollment Records', ar: 'شئون الطالبات وسجلات القيد' },
+    initials: 'IM',
+    photo: '',
+    email: '',
+  },
+  {
+    id: 'vp-gilan',
+    name: { en: 'Mrs. Gilan El-Selkawy', ar: 'الأستاذة جيلان السلكاوي' },
+    role: { en: 'Vice Principal', ar: 'وكيلة المدرسة' },
+    department: { en: 'School Administration & Activities', ar: 'الإدارة المدرسية والأنشطة' },
+    initials: 'GS',
+    photo: '',
+    email: '',
+  },
+  {
+    id: 'counselor-nafisa',
+    name: { en: 'Mrs. Nafisa El-Morsy Abu El-Abbas', ar: 'الأستاذة نفيسة المرسي أبو العباس' },
+    role: { en: 'Senior Psychological & Student Counselor', ar: 'أخصائي كبير تربية نفسية وإرشاد طلابي' },
+    department: { en: 'Psychological Counseling & Student Support', ar: 'التربية النفسية والدعم الطلابي' },
+    initials: 'NM',
+    photo: '',
+    email: '',
+  },
+  {
+    id: 'social-hala',
+    name: { en: 'Mrs. Hala Hafez', ar: 'الأستاذة هالة حافظ' },
+    role: { en: 'Student Activities & Social Education Specialist', ar: 'أخصائي التربية الاجتماعية والاتحادات الطلابية' },
+    department: { en: 'Social Education & Student Counseling', ar: 'التربية الاجتماعية والأنشطة الطلابية' },
+    initials: 'HF',
+    photo: '',
+    email: '',
+  },
+  {
+    id: 'social-abeer',
+    name: { en: 'Mrs. Abeer Abu Arab', ar: 'الأستاذة عبير أبو عرب' },
+    role: { en: 'Student Activities & Social Education Specialist', ar: 'أخصائي التربية الاجتماعية والاتحادات الطلابية' },
+    department: { en: 'Social Education & Student Leadership', ar: 'التربية الاجتماعية والقيادة الطلابية' },
+    initials: 'AA',
+    photo: '',
+    email: '',
+  },
+];
+
 export interface HeroSlideItem {
   id: string;
   image: string;
@@ -1213,13 +1303,13 @@ export const STAFF_DEPARTMENTS = [
     name: { en: 'School Leadership & Student Affairs', ar: 'القيادة المدرسية وشئون الطالبات' },
     items: {
       en: [
-        'School Principal: Mrs. Hasnaa Hussein',
+        'School Principal & Head of Student Academic Counseling: Mrs. Hasna Husen (Hasnaa Hussein) — hasnahusen@mansourasecgirls.school',
         'Vice Principal: Mrs. Hweidy Halim',
         'Vice Principal & Student Affairs: Mrs. Iman Mostafa',
         'Vice Principal: Mrs. Gilan El-Selkawy',
       ],
       ar: [
-        'مديرة المدرسة: الأستاذة الفضلى حسناء حسين',
+        'مديرة المدرسة ورئيسة الإرشاد الأكاديمي: الأستاذة حسناء حسين — hasnahusen@mansourasecgirls.school',
         'وكيلة المدرسة: الأستاذة هويدي حليم',
         'وكيلة المدرسة وشئون الطالبات: الأستاذة إيمان مصطفى',
         'وكيلة المدرسة: الأستاذة جيلان السلكاوي',

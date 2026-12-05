@@ -12,7 +12,14 @@ import { Lang, SCHOOL_INFO } from './data/schoolData';
 function resolveRoute(rawHash: string): RoutePath {
   const clean = rawHash.replace(/^#/, '').split('#')[0];
   if (clean === '/' || clean === '') return '/';
-  if (clean.startsWith('/about')) return '/about';
+  if (
+    clean.startsWith('/about') ||
+    clean === '/leadership' ||
+    clean === '/counselor' ||
+    clean === '/principal'
+  ) {
+    return '/about';
+  }
   if (clean === '/campus' || clean === '/gallery') return '/campus';
   if (clean === '/academics' || clean === '/alumni') return '/academics';
   if (

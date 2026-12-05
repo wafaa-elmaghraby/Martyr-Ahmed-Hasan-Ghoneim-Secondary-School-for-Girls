@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Facebook, Landmark, MapPin } from 'lucide-react';
+import { CheckCircle2, Facebook, Landmark, Mail, MapPin } from 'lucide-react';
 import { SubpageHeader } from '../components/SubpageHeader';
-import { Lang, SCHOOL_INFO } from '../data/schoolData';
+import { Lang, PRINCIPAL_COUNSELING_PROFILE, SCHOOL_INFO } from '../data/schoolData';
 
 interface ContactPageProps {
   lang: Lang;
@@ -156,7 +156,34 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
             <h2>{lang === 'en' ? 'Official Channels & Location' : 'قنوات التواصل والعنوان الرسمي'}</h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 text-center">
+          <div className="mt-8 mb-6 p-6 bg-[#f4f7f8] border border-slate-200 rounded-lg flex flex-col sm:flex-row items-center gap-6 text-center sm:text-start">
+            <img
+              src={PRINCIPAL_COUNSELING_PROFILE.photo}
+              alt={PRINCIPAL_COUNSELING_PROFILE.name[lang]}
+              className="w-24 aspect-[17/20] rounded-lg object-cover object-top border border-slate-300 shadow-xs shrink-0"
+            />
+            <div className="flex-1">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#ce1c3c] mb-1">
+                {PRINCIPAL_COUNSELING_PROFILE.title[lang]}
+              </div>
+              <h3 className="text-lg font-bold text-[#1c1a3c]">
+                {PRINCIPAL_COUNSELING_PROFILE.name[lang]}
+              </h3>
+              <p className="text-sm text-[#495057] mt-1 mb-2">
+                {PRINCIPAL_COUNSELING_PROFILE.roleSummary[lang]}
+              </p>
+              <a
+                href={`mailto:${PRINCIPAL_COUNSELING_PROFILE.email}`}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#226aa1] hover:underline"
+                dir="ltr"
+              >
+                <Mail className="w-4 h-4 shrink-0" />
+                <span>{PRINCIPAL_COUNSELING_PROFILE.email}</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
             <a
               href={SCHOOL_INFO.facebookUrl}
               target="_blank"

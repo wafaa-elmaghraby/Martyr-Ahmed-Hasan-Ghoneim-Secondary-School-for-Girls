@@ -34,6 +34,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, lang }) => {
               <div className="space-y-2.5 flex flex-col">
                 {linkBtn(lang === 'en' ? 'Home' : 'الرئيسية', '/')}
                 {linkBtn(lang === 'en' ? 'About' : 'عن المدرسة', '/about')}
+                {linkBtn(lang === 'en' ? 'Counseling' : 'القيادة والإرشاد', '/counselor')}
                 {linkBtn(lang === 'en' ? 'Campus' : 'الحرم المدرسي', '/campus')}
               </div>
               <div className="space-y-2.5 flex flex-col">

@@ -13,11 +13,13 @@ function resolveRoute(rawHash: string): RoutePath {
   const clean = rawHash.replace(/^#/, '').split('#')[0];
   if (clean === '/' || clean === '') return '/';
   if (
-    clean.startsWith('/about') ||
-    clean === '/leadership' ||
     clean === '/counselor' ||
+    clean === '/leadership' ||
     clean === '/principal'
   ) {
+    return '/counselor';
+  }
+  if (clean.startsWith('/about')) {
     return '/about';
   }
   if (clean === '/campus' || clean === '/gallery') return '/campus';
@@ -61,7 +63,9 @@ export default function App() {
   const navigate = (path: RoutePath) => {
     setCurrentPath(path);
     window.location.hash = path === '/' ? '' : path;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (path !== '/counselor') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const toggleLang = () => {
@@ -74,6 +78,9 @@ export default function App() {
     }
     if (currentPath === '/about') {
       return <AboutPages lang={lang} />;
+    }
+    if (currentPath === '/counselor') {
+      return <AboutPages lang={lang} focusLeadership />;
     }
     if (currentPath === '/campus') {
       return <CampusPage lang={lang} />;

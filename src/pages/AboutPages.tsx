@@ -14,9 +14,10 @@ import {
 
 interface AboutPagesProps {
   lang: Lang;
+  focusLeadership?: boolean;
 }
 
-export const AboutPages: React.FC<AboutPagesProps> = ({ lang }) => {
+export const AboutPages: React.FC<AboutPagesProps> = ({ lang, focusLeadership = false }) => {
   const [openDepts, setOpenDepts] = useState<Record<string, boolean>>({
     leadership: true,
     'media-industrial-arts': true,
@@ -30,13 +31,20 @@ export const AboutPages: React.FC<AboutPagesProps> = ({ lang }) => {
 
   useEffect(() => {
     const hash = window.location.hash.toLowerCase();
-    if (hash.includes('leadership') || hash.includes('counselor') || hash.includes('principal')) {
-      const el = document.getElementById('leadership');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
+    if (
+      focusLeadership ||
+      hash.includes('leadership') ||
+      hash.includes('counselor') ||
+      hash.includes('principal')
+    ) {
+      window.setTimeout(() => {
+        const el = document.getElementById('leadership');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 60);
     }
-  }, []);
+  }, [focusLeadership]);
 
   return (
     <div>

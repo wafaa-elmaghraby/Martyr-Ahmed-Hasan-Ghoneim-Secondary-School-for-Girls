@@ -4,6 +4,7 @@ import { Lang, SCHOOL_INFO } from '../data/schoolData';
 export type RoutePath =
   | '/'
   | '/about'
+  | '/counselor'
   | '/campus'
   | '/academics'
   | '/achievements'

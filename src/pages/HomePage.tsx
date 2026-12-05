@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Mail } from 'lucide-react';
 import { AchievementsShowcase } from '../components/AchievementsShowcase';
 import { RoutePath } from '../components/Navbar';
 import { SchoolPhoto } from '../components/SchoolMedia';
@@ -7,6 +7,7 @@ import {
   HERO_SLIDES,
   HOME_SECTIONS,
   Lang,
+  PRINCIPAL_COUNSELING_PROFILE,
   SCHOOL_INFO,
 } from '../data/schoolData';
 
@@ -239,6 +240,59 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, lang }) => {
         compactHome
         onViewAll={() => onNavigate('/achievements')}
       />
+
+      {/* 6. School Principal & Counseling Leadership Spotlight */}
+      <section className="py-10 bg-[#f0f0f0] border-t border-slate-200">
+        <div className="max-w-[1140px] mx-auto px-4">
+          <div className="section-head">
+            <h2>
+              <span>{lang === 'en' ? 'School Leadership & ' : ''}</span>
+              {lang === 'en' ? 'Counseling' : 'القيادة المدرسية والإرشاد'}
+            </h2>
+          </div>
+
+          <div className="max-w-4xl mx-auto bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+            <div className="h-1 bg-[#1c1a3c]" />
+            <div className="p-6 sm:p-7 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-start">
+              <div className="w-32 sm:w-36 aspect-[17/20] rounded-lg overflow-hidden border border-slate-200 bg-slate-100 shrink-0">
+                <img
+                  src={PRINCIPAL_COUNSELING_PROFILE.photo}
+                  alt={`${PRINCIPAL_COUNSELING_PROFILE.name[lang]} — ${PRINCIPAL_COUNSELING_PROFILE.title[lang]}`}
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#ce1c3c] mb-1">
+                  {PRINCIPAL_COUNSELING_PROFILE.title[lang]}
+                </p>
+                <h3 className="text-xl sm:text-2xl font-bold text-[#1c1a3c]">
+                  {PRINCIPAL_COUNSELING_PROFILE.name[lang]}
+                </h3>
+                <p className="text-sm text-[#495057] leading-relaxed mt-2 mb-4">
+                  {PRINCIPAL_COUNSELING_PROFILE.roleSummary[lang]}
+                </p>
+                <div className="flex flex-wrap items-center justify-center sm:justify-between gap-3 pt-3 border-t border-slate-100">
+                  <a
+                    href={`mailto:${PRINCIPAL_COUNSELING_PROFILE.email}`}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#226aa1] hover:underline break-all"
+                    dir="ltr"
+                  >
+                    <Mail className="w-4 h-4 shrink-0" />
+                    <span>{PRINCIPAL_COUNSELING_PROFILE.email}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/counselor')}
+                    className="bg-[#1c1a3c] hover:bg-[#0b0b15] text-white px-6 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                  >
+                    {lang === 'en' ? 'Leadership & Counseling Directory' : 'دليل القيادة والإرشاد'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };
